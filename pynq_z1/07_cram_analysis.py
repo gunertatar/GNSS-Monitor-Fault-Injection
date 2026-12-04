@@ -96,10 +96,13 @@ def main():
         cls[r['outcome']] = cls.get(r['outcome'], 0) + 1
     out = dict(injections=n, rows_in_file=n_all, not_valid=bad, target_n=tg['n'], population=tg['essential_bits_population'],
                classes={k: dict(count=v, frac_ci=cp(v, n)) for k, v in sorted(cls.items())})
-    fa = sum(int(r['fa_1e3']) > 0 for r in rows)
-    ms = sum(int(r['miss_1e3']) > 0 for r in rows)
-    fa2 = sum(int(r['fa_1e2']) > 0 for r in rows)
-    ms2 = sum(int(r['miss_1e2']) > 0 for r in rows)
+    # direction counts only over the runs classified as decision changes; a run reclassified as a system reset
+    # (lockups.log) keeps the logit counts written before the processor stopped, and must not be counted twice
+    drows = [r for r in rows if r['outcome'] == 'decision']
+    fa = sum(int(r['fa_1e3']) > 0 for r in drows)
+    ms = sum(int(r['miss_1e3']) > 0 for r in drows)
+    fa2 = sum(int(r['fa_1e2']) > 0 for r in drows)
+    ms2 = sum(int(r['miss_1e2']) > 0 for r in drows)
     out['false_alarm_1e3'] = dict(count=fa, frac_ci=cp(fa, n))
     out['missed_1e3'] = dict(count=ms, frac_ci=cp(ms, n))
     out['false_alarm_1e2'] = dict(count=fa2, frac_ci=cp(fa2, n))
@@ -118,7 +121,7 @@ def main():
     for name, key in (('false_alarm_only', lambda r: int(r['fa_1e3']) > 0 and int(r['miss_1e3']) == 0),
                       ('missed_only', lambda r: int(r['fa_1e3']) == 0 and int(r['miss_1e3']) > 0),
                       ('both_directions', lambda r: int(r['fa_1e3']) > 0 and int(r['miss_1e3']) > 0)):
-        c = sum(key(r) for r in rows)
+        c = sum(key(r) for r in drows)
         out[name + '_1e3'] = dict(count=c, frac_ci=cp(c, n))
     dw = sorted(int(r['changed_clean']) + int(r['changed_attack']) for r in rows if r['outcome'] == 'decision')
     out['decision_changed_logits_quartiles'] = [int(np.percentile(dw, q)) for q in (0, 25, 50, 75, 100)] if dw else []

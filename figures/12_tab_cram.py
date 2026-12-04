@@ -30,7 +30,7 @@ def key(name):
     return lambda a: (a[name]['count'], a[name]['frac_ci'])
 
 
-lines = [r'\begin{table}[!htbp]', r'\centering',
+lines = [r'\begin{table*}[!t]', r'\centering',
          r'\caption{Configuration-memory upsets on both boards, network ds2 seed~0: essential bits drawn at random, each '
          r'inverted once and repaired by the controller. Share of the injections in each class with Clopper--Pearson '
          r'95\,\% intervals, at the FPR $10^{-3}$ operating point. A fault counts as false alarm (missed detection) if at '
@@ -57,7 +57,7 @@ lines = [r'\begin{table}[!htbp]', r'\centering',
              f'\\multicolumn{{3}}{{r}}{{{num(int(round(a["decision_bits_estimate"][0], -3)))} '
              f'({num(int(round(a["decision_bits_estimate"][1], -3)))}--{num(int(round(a["decision_bits_estimate"][2], -3)))})}}'
              for a in (A['pynq'], A['kv'])) + r' \\',
-         r'\bottomrule', r'\end{tabular}', r'\end{table}']
+         r'\bottomrule', r'\end{tabular}', r'\end{table*}']
 out = ROOT / 'paper' / 'tables' / 'tab_cram.tex'
 out.write_text('\n'.join(lines) + '\n')
 print(out.read_text())

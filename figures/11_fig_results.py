@@ -69,12 +69,14 @@ def cram(d):
     """classes at FPR 1e-2 from the injection records (07_cram_analysis.py gives them at 1e-3)."""
     a = json.loads((d / 'analysis.json').read_text())
     bad = set(a['not_valid'])
+    lk = d / 'lockups.log'    # runs that needed a processor reset: system resets, as in 07_cram_analysis.py
+    locked = {int(l.split(',')[0]) for l in lk.read_text().split('\n') if l.strip()} if lk.exists() else set()
     text = (d / 'cram.csv').read_bytes().replace(b'\x00', b'?').decode(errors='replace')
     c = dict(masked=0, tolerable=0, decision=0, failure=0)
     for r in csv.DictReader(io.StringIO(text)):
         if int(r['i']) in bad or r['outcome'] == 'invalid':
             continue
-        if r['outcome'] in ('hang', 'system_reset'):
+        if r['outcome'] in ('hang', 'system_reset') or int(r['i']) in locked:
             c['failure'] += 1
         elif int(r['fa_1e2']) or int(r['miss_1e2']):
             c['decision'] += 1
@@ -143,7 +145,7 @@ for sp in ('top', 'right', 'left'):
     bx.spines[sp].set_visible(False)
 bx.set_title('(b) Decision-changing bits per design', loc='left', fontweight='bold')
 handles = [plt.Rectangle((0, 0), 1, 1, color=C[k]) for k in ('masked', 'tolerable', 'decision', 'failure')]
-fig.legend(handles, ['masked', 'output changed, no decision changed', 'decision changed', 'hang or system reset'],
+fig.legend(handles, ['masked', 'tolerable corruption', 'decision changed', 'hang or system reset'],
            ncol=4, loc='lower center', bbox_to_anchor=(0.5, 0.0), frameon=False, handlelength=1.1,
            handleheight=0.9, columnspacing=1.4)
 fig.subplots_adjust(bottom=0.62 / fig.get_figheight())

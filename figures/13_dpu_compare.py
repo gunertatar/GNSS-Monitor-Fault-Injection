@@ -73,7 +73,7 @@ rows = [
     (r'\quad false alarm', pct(H['all']['false_alarm'], H['all']['n']), ci(A['fa_1e2']['count'], n)),
     (r'\quad missed detection', pct(H['all']['missed'], H['all']['n']), ci(A['miss_1e2']['count'], n)),
 ]
-lines = [r'\begin{table}[!htbp]', r'\centering',
+lines = [r'\begin{table*}[!t]', r'\centering',
          r'\caption{Parameter-memory faults of the custom kernel (W8A16, every bit) and of the DPU (W8A8, random sample of '
          r'the parameter bits run on the board), network ds2 seed~0, judged on the same \num{4000} clean and \num{4000} '
          r'attack test windows at the FPR $10^{-2}$ operating point. Shares in percent; for the DPU with Clopper--Pearson '
@@ -97,7 +97,7 @@ lines.append(f'All & \\num{{{H["all"]["n"]}}} & {pct(H["all"]["decision"], H["al
              f'{ci(cls.get("decision", 0), n)} \\\\')
 lines.append(f'Decision-changing bits & \\multicolumn{{2}}{{r}}{{\\num{{{H["all"]["decision"]}}}}} & '
              f'\\multicolumn{{2}}{{r}}{{\\num{{{int(round(fd * pop, -2))}}} (\\num{{{int(round(lo * pop, -2))}}}--\\num{{{int(round(hi * pop, -2))}}})}} \\\\')
-lines += [r'\bottomrule', r'\end{tabular}', r'\end{table}']
+lines += [r'\bottomrule', r'\end{tabular}', r'\end{table*}']
 (ROOT / 'paper' / 'tables' / 'tab_dpu.tex').write_text('\n'.join(lines) + '\n')
 print('\n'.join(lines))
 
