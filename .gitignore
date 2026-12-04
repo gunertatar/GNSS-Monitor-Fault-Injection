@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.npy
+*.npz
+*.bin
+*.xmodel
+*.bit
+*.bit.bin
+*.xclbin
+data/

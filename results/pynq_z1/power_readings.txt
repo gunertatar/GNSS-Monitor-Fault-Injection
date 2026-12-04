@@ -1,0 +1,9 @@
+PYNQ-Z1 power, KEWEISI inline USB power meter on the micro-USB supply (JP5 = USB), display 0.01 V / 0.01 A, read by the operator ~30 s into each 90 s phase.
+Board clock (UTC) phase times from scripts/pynq_power.py; network ds2 seed 0, clean recording, 600 records per call.
+phase   V     A     W      records/s
+idle    4.96  0.39  1.934  0        (overlay gnss.bit loaded, kernel idle, processor sleeping)
+spin    4.96  0.41  2.034  0        (processor busy-polling the idle kernel)
+run     4.96  0.43  2.133  51455.7  (7719 calls)
+reload  4.95  0.43  2.129  53340.3  (8002 calls)
+crc     4.96  0.43  2.133  50819.9  (7623 calls)
+One current step of the meter is 0.01 A = 0.05 W.

@@ -1,0 +1,9 @@
+{
+ "seed": 20261203,
+ "n_clean": 4000,
+ "n_attack": 4000,
+ "test_windows": 124897,
+ "block": 64,
+ "reg0": 53248,
+ "n_occupancy_faults": 834
+}

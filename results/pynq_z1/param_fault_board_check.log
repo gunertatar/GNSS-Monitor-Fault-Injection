@@ -1,0 +1,9 @@
+{
+ "model": "w8a16ptq_ds2_seed0",
+ "faults": 292,
+ "board_jobs": 588,
+ "faults_with_mismatch": 0,
+ "mismatching_logits": 0,
+ "logits_per_fault": 201312,
+ "timeouts": 0
+}

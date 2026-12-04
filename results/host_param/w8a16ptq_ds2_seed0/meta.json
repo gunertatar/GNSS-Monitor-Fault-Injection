@@ -1,0 +1,23 @@
+{
+ "model": "w8a16ptq_ds2_seed0",
+ "n_test": 124897,
+ "n_clean": 54228,
+ "n_attack": 70669,
+ "n_train_clean": 53598,
+ "thresholds": {
+  "0.001": 38077.0,
+  "0.01": 12669.0
+ },
+ "fault_free": {
+  "0.001": {
+   "fpr": 0.0010695581618352143,
+   "tpr": 0.9278184210898697
+  },
+  "0.01": {
+   "fpr": 0.010400531090949326,
+   "tpr": 0.9656850953034569
+  }
+ },
+ "golden_mismatch_test": 0,
+ "golden_mismatch_trainclean": 0
+}

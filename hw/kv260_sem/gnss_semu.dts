@@ -1,0 +1,30 @@
+/dts-v1/;
+/plugin/;
+/* KV260 full-PL overlay: gnss_monitor (HLS, PL0 250 MHz) + SEM UltraScale+ controller (PL1 100 MHz).
+   Registers are driven from user space through /dev/mem; buffers come from u-dma-buf. */
+&fpga_full {
+	firmware-name = "gnss_semu.bit.bin";
+	resets = <&zynqmp_reset 116>, <&zynqmp_reset 117>, <&zynqmp_reset 118>, <&zynqmp_reset 119>;
+};
+&amba {
+	afi0: afi0 {
+		compatible = "xlnx,afi-fpga";
+		config-afi = <0 0>, <1 0>, <2 0>, <3 0>, <4 0>, <5 0>, <6 0>, <7 0>, <8 0>, <9 0>, <10 0>, <11 0>, <12 0>, <13 0>, <14 0xa00>, <15 0x000>;
+	};
+	clocking0: clocking0 {
+		#clock-cells = <0>;
+		assigned-clock-rates = <249997498>;
+		assigned-clocks = <&zynqmp_clk 71>;
+		clock-output-names = "fabric_clk";
+		clocks = <&zynqmp_clk 71>;
+		compatible = "xlnx,fclk";
+	};
+	clocking1: clocking1 {
+		#clock-cells = <0>;
+		assigned-clock-rates = <99999001>;
+		assigned-clocks = <&zynqmp_clk 72>;
+		clock-output-names = "fabric_clk";
+		clocks = <&zynqmp_clk 72>;
+		compatible = "xlnx,fclk";
+	};
+};

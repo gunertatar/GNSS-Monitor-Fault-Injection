@@ -1,0 +1,15 @@
+{
+ "essential_bits_all": 15549593,
+ "essential_bits_population": 15549593,
+ "excluded": 0,
+ "frames": 17908,
+ "lead_words": 118,
+ "words_per_frame": 93,
+ "max_frame": 17907,
+ "e": 0.01,
+ "t": 1.96,
+ "p": 0.5,
+ "n": 9599,
+ "seed": 20261203,
+ "lead_essential": 0
+}

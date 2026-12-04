@@ -1,0 +1,1 @@
+{"crc_kernel_params": {"bytes": 40924, "median_us": 108.21, "p99_us": 116.57}, "crc_dpu_params": {"bytes": 53248, "median_us": 139.28, "p99_us": 148.24}, "range_check_600": {"median_us": 109.48, "p99_us": 137.38}}

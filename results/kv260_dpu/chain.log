@@ -1,0 +1,18 @@
+start Thu Dec  3 16:20:33 PST 2026
+3 faults, 3 to do
+3 faults x 8000 windows in 4.5 s
+1 faults, 1 to do
+1 faults x 124897 windows in 23.1 s
+1 faults, 1 to do
+1 faults x 53598 windows in 9.9 s
+834 faults, 834 to do
+100/834 152.0 s
+200/834 303.3 s
+300/834 446.2 s
+400/834 580.5 s
+500/834 714.9 s
+600/834 849.5 s
+700/834 984.4 s
+800/834 1118.7 s
+834 faults x 8000 windows in 1162.3 s
+CHAIN_DONE Thu Dec  3 16:40:35 PST 2026
